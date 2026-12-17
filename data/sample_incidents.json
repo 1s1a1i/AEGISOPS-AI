@@ -1,0 +1,102 @@
+[
+  {
+    "incident_id": "INC-SAMPLE-001",
+    "title": "Suspicious SSH Authentication Spike on SERVER-01",
+    "event_type": "Suspicious Authentication",
+    "asset": "SERVER-01",
+    "incident_description": "Multiple failed SSH password attempts targeting admin followed by an accepted session from an unfamiliar external IP.",
+    "structured_evidence": [
+      {
+        "source": "auth.log",
+        "detail": "95 failed SSH attempts for admin on SERVER-01",
+        "indicator_type": "host",
+        "timestamp": "2026-12-16T15:30:00Z"
+      },
+      {
+        "source": "auth.log",
+        "detail": "Accepted SSH login from 198.51.100.77",
+        "indicator_type": "ip",
+        "timestamp": "2026-12-16T15:32:10Z"
+      }
+    ],
+    "observations": [
+      "Repeated failed logins",
+      "Unusual login location"
+    ],
+    "iocs": [
+      "198.51.100.77",
+      "SERVER-01"
+    ],
+    "severity_hint": "high",
+    "tags": [
+      "ssh",
+      "authentication"
+    ],
+    "recall_budget": "mid"
+  },
+  {
+    "incident_id": "INC-SAMPLE-002",
+    "title": "Encoded PowerShell Execution & Suspicious DNS Beacon",
+    "event_type": "Malware Execution",
+    "asset": "WS-FINANCE-04",
+    "incident_description": "EDR flagged an encoded PowerShell download cradle spawning from winword.exe and resolving an uncategorized external domain.",
+    "structured_evidence": [
+      {
+        "source": "EDR",
+        "detail": "winword.exe spawned powershell.exe -enc SQBFAFgA...",
+        "indicator_type": "process",
+        "timestamp": "2026-12-16T18:12:04Z"
+      },
+      {
+        "source": "DNS",
+        "detail": "Repeated A-record lookups for cdn-update-telemetry.example",
+        "indicator_type": "domain",
+        "timestamp": "2026-12-16T18:12:09Z"
+      }
+    ],
+    "observations": [
+      "Office macro spawned encoded PowerShell",
+      "Periodic outbound DNS queries to newly observed domain"
+    ],
+    "iocs": [
+      "cdn-update-telemetry.example",
+      "WS-FINANCE-04"
+    ],
+    "severity_hint": "critical",
+    "tags": [
+      "powershell",
+      "execution",
+      "beacon"
+    ],
+    "recall_budget": "mid"
+  },
+  {
+    "incident_id": "INC-SAMPLE-003",
+    "title": "Outbound TLS Beacon Following Privileged Login",
+    "event_type": "Lateral Movement & C2",
+    "asset": "EDGE-GW-09",
+    "incident_description": "After repeated failed SSH logins from 198.51.100.214, perimeter firewall logged sustained outbound TLS traffic on TCP/8443.",
+    "structured_evidence": [
+      {
+        "source": "firewall.log",
+        "detail": "Outbound connection from EDGE-GW-09 to 198.51.100.214:8443",
+        "indicator_type": "ip",
+        "timestamp": "2026-12-17T01:15:00Z"
+      }
+    ],
+    "observations": [
+      "Recurrent external IP 198.51.100.214",
+      "Non-standard port 8443 egress"
+    ],
+    "iocs": [
+      "198.51.100.214",
+      "EDGE-GW-09"
+    ],
+    "severity_hint": "critical",
+    "tags": [
+      "c2",
+      "egress"
+    ],
+    "recall_budget": "high"
+  }
+]
