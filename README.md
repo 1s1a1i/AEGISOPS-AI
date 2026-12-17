@@ -238,13 +238,9 @@ npm run build
 
 ---
 
-## 16. Screenshots
 
-UI screenshots and demo captures are stored under [`screenshots/`](screenshots/). *(Capture screenshots of the running dashboard at `http://localhost:5173` and place them in `screenshots/`—for example `overview.png`, `analysis-results.png`, and `hindsight-memory.png`.)*
 
----
-
-## 17. Team Contributions
+## 16. Team Contributions
 
 Developed for **Hack With Hyderabad 4.0**:
 
@@ -258,7 +254,7 @@ Developed for **Hack With Hyderabad 4.0**:
 
 ---
 
-## 18. Future Scope *(Planned — Not Yet Implemented)*
+## 17. Future Scope *(Planned — Not Yet Implemented)*
 
 The following enhancements are planned beyond the current hackathon MVP:
 
