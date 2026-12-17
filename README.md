@@ -4,15 +4,7 @@
 
 ---
 
-## 1. Hackathon Information
-
-- **Event**: Hack With Hyderabad 4.0
-- **Track / Focus**: Agentic Cybersecurity & Persistent AI Memory
-- **Project**: AEGISOPS AI — SOC Incident Analysis & Institutional Memory Assistant
-
----
-
-## 2. Problem Statement
+## 1. Problem Statement
 
 Security Operations Center (SOC) analysts routinely investigate alerts in isolation. Even when an organization has previously mitigated the exact same source IP, compromised service account, or attack pattern weeks earlier:
 
@@ -22,7 +14,7 @@ Security Operations Center (SOC) analysts routinely investigate alerts in isolat
 
 ---
 
-## 3. Proposed Solution
+## 2. Proposed Solution
 
 **AEGISOPS AI** pairs a **Hindsight** persistent memory bank with **Groq** structured LLM reasoning, **FastAPI**, **SQLite**, and a **React + Tailwind CSS** SOC dashboard:
 
@@ -32,7 +24,7 @@ Security Operations Center (SOC) analysts routinely investigate alerts in isolat
 
 ---
 
-## 4. Innovation
+## 3. Innovation
 
 - **Mandatory Hindsight Retrieval Gate**: `GroqIncidentAnalyzer.analyze_with_hindsight()` enforces live Hindsight retrieval prior to reasoning rather than relying on stateless prompts or simulated in-memory dictionaries.
 - **Zero-Fabrication Guardrails**: `_anchor_historical_matches()` filters AI-referenced historical matches strictly to real `memory_id` / `incident_id` records returned by Hindsight, strips invented similarities when memory is empty, and derives `confirmed_outcome_available` exclusively from verified Hindsight metadata.
@@ -41,7 +33,7 @@ Security Operations Center (SOC) analysts routinely investigate alerts in isolat
 
 ---
 
-## 5. Core Features (Implemented & Tested)
+## 4. Core Features (Implemented & Tested)
 
 - **7-Page SOC Dashboard (`frontend/`)**:
   - **Overview Dashboard**: Live KPI cards (`Recorded Incidents`, `Analyst Verified`, `Retained in Hindsight`, `System Readiness`), Recharts visualizations (`Severity Distribution`, `Investigation Status`, `Risk Score Trajectory`), Recent Incident Queue table, and quick-inspect modal.
@@ -56,7 +48,7 @@ Security Operations Center (SOC) analysts routinely investigate alerts in isolat
 
 ---
 
-## 6. System Architecture
+## 5. System Architecture
 
 ```text
 +-------------------------------------------------------------------+
@@ -94,7 +86,7 @@ For deeper architectural details, see [docs/architecture.md](docs/architecture.m
 
 ---
 
-## 7. Hindsight Memory Integration (`retain`, `recall`, `reflect`)
+## 6. Hindsight Memory Integration (`retain`, `recall`, `reflect`)
 
 Implemented in [backend/hindsight_memory.py](backend/hindsight_memory.py) using the official `hindsight-client` (`>=1.3.2`) SDK and a dedicated cybersecurity investigation bank (`aegisops-cyber-incidents` by default, configured via `create_bank` / `acreate_bank` with domain-specific `retain_mission` and `reflect_mission` and multi-strategy retrieval enabled).
 
@@ -112,7 +104,7 @@ See [docs/hindsight-implementation.md](docs/hindsight-implementation.md) for SDK
 
 ---
 
-## 8. Technology Stack
+## 7. Technology Stack
 
 | Layer | Technology |
 |---|---|
@@ -125,7 +117,7 @@ See [docs/hindsight-implementation.md](docs/hindsight-implementation.md) for SDK
 
 ---
 
-## 9. Installation Prerequisites
+## 8. Installation Prerequisites
 
 - **Python**: `3.10+` (tested with `3.10.11`)
 - **Node.js & npm**: Node `20+` / npm `10+` (tested with Node `v26.3.0`, npm `11.16.0`)
@@ -135,7 +127,7 @@ See [docs/hindsight-implementation.md](docs/hindsight-implementation.md) for SDK
 
 ---
 
-## 10. Environment Variable Configuration
+## 9. Environment Variable Configuration
 
 Copy `.env.example` (or `backend/.env.example`) to `backend/.env` and configure your credentials. **Never commit `.env` files or expose API keys in frontend code.**
 
@@ -154,7 +146,7 @@ Copy `.env.example` (or `backend/.env.example`) to `backend/.env` and configure 
 
 ---
 
-## 11. Backend Installation and Startup
+## 10. Backend Installation and Startup
 
 ```powershell
 cd c:\Users\li\AEGISOPS-AI\backend
@@ -178,7 +170,7 @@ Interactive OpenAPI docs are available at `http://127.0.0.1:8000/docs`.
 
 ---
 
-## 12. Frontend Installation and Startup
+## 11. Frontend Installation and Startup
 
 ```powershell
 cd c:\Users\li\AEGISOPS-AI\frontend
@@ -194,7 +186,7 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
-## 13. API Endpoint Documentation
+## 12. API Endpoint Documentation
 
 | Method | Endpoint | Status Codes | Purpose |
 |---|---|---|---|
@@ -208,7 +200,7 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
-## 14. Sample Incident Workflow
+## 13. Sample Incident Workflow
 
 Use [data/sample_incidents.json](data/sample_incidents.json) or run the end-to-end flow:
 
@@ -220,7 +212,7 @@ Use [data/sample_incidents.json](data/sample_incidents.json) or run the end-to-e
 
 ---
 
-## 15. Testing Instructions
+## 14. Testing Instructions
 
 ```powershell
 # 1. Unit & FastAPI endpoint tests (17 tests)
@@ -240,7 +232,7 @@ npm run build
 
 
 
-## 16. Team Contributions
+## 15. Team Contributions
 
 Developed for **Hack With Hyderabad 4.0**:
 
@@ -254,7 +246,7 @@ Developed for **Hack With Hyderabad 4.0**:
 
 ---
 
-## 17. Future Scope *(Planned — Not Yet Implemented)*
+## 16. Future Scope *(Planned — Not Yet Implemented)*
 
 The following enhancements are planned beyond the current hackathon MVP:
 
