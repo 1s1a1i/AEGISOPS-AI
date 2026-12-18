@@ -75,6 +75,12 @@ class Settings(BaseModel):
             "http://localhost:5173,http://127.0.0.1:5173",
         )
         cors_origins = [o.strip() for o in raw_origins.split(",") if o.strip()]
+        for vercel_host_var in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+            host_val = (os.getenv(vercel_host_var) or "").strip()
+            if host_val:
+                origin = host_val if host_val.startswith("http") else f"https://{host_val}"
+                if origin not in cors_origins:
+                    cors_origins.append(origin)
 
         raw_db_path = (os.getenv("SQLITE_DB_PATH") or "").strip()
         if raw_db_path:
@@ -82,6 +88,8 @@ class Settings(BaseModel):
             sqlite_db_path = (
                 candidate if candidate.is_absolute() else (BACKEND_DIR / candidate).resolve()
             )
+        elif os.getenv("VERCEL"):
+            sqlite_db_path = Path("/tmp/aegisops.db")
         else:
             sqlite_db_path = DEFAULT_SQLITE_PATH
 

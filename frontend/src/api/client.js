@@ -2,7 +2,7 @@ import axios from 'axios'
 
 const STORAGE_KEY = 'aegisops_api_base_url'
 export const DEFAULT_API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'
+  import.meta.env.VITE_API_BASE_URL || '/api'
 
 export function getApiBaseUrl() {
   try {
@@ -46,7 +46,7 @@ export function extractApiError(error) {
       return 'Request timed out while waiting for the backend.'
     }
     if (!error.response) {
-      return `Unable to reach AEGISOPS backend at ${getApiBaseUrl()}. Verify FastAPI is running on port 8000.`
+      return `Unable to reach AEGISOPS backend at ${getApiBaseUrl()}. Verify the FastAPI backend is running.`
     }
     return `Backend returned HTTP ${error.response.status}.`
   }

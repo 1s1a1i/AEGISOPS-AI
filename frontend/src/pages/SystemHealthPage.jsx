@@ -144,19 +144,20 @@ export default function SystemHealthPage({ health, loading, onRefresh }) {
               Backend Connection Settings
             </h3>
             <p className="text-xs text-[#817681]">
-              Default FastAPI address is{' '}
-              <code className="text-[#D95791]">http://localhost:8000</code>.
+              Default same-origin API prefix is{' '}
+              <code className="text-[#D95791]">/api</code> (or{' '}
+              <code className="text-[#D95791]">http://localhost:8000</code> for direct local backend).
             </p>
           </div>
         </div>
 
         <form onSubmit={handleSaveUrl} className="mt-4 flex flex-wrap gap-3">
           <input
-            type="url"
+            type="text"
             required
             value={apiUrlInput}
             onChange={(e) => setApiUrlInput(e.target.value)}
-            placeholder="http://localhost:8000"
+            placeholder="/api or http://localhost:8000"
             className="aegis-input min-w-72 flex-1 px-3.5 py-2.5 font-mono text-sm"
           />
           <Button type="submit" variant="primary">

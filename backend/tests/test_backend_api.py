@@ -304,11 +304,14 @@ def test_all_six_endpoints_end_to_end(tmp_path: Path) -> None:
         )
         app.state.engine.initialize()
 
-        # 6. GET /health (and confirm API keys are never exposed)
+        # 6. GET /health and /api/health (and confirm API keys are never exposed)
         health = client.get("/health")
         assert health.status_code == 200
         assert health.json()["status"] == "ok"
         assert "gsk_super_secret" not in health.text
+        api_health = client.get("/api/health")
+        assert api_health.status_code == 200
+        assert api_health.json()["status"] == "ok"
 
         # 1. POST /incidents/analyze (does NOT write unconfirmed analysis to Hindsight)
         analyze = client.post(

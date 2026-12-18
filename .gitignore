@@ -19,3 +19,6 @@ venv/
 # Frontend
 frontend/node_modules/
 frontend/dist/
+
+# Vercel
+.vercel

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Request, status
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
@@ -124,7 +124,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def get_engine(request: Request) -> ResponseEngine:
         return request.app.state.engine
 
-    @app.post(
+    router = APIRouter()
+
+    @router.post(
         "/incidents/analyze",
         response_model=IncidentAnalyzeResponse,
         status_code=status.HTTP_200_OK,
@@ -137,7 +139,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         """Analyze an incident using Hindsight historical memory and Groq AI reasoning."""
         return await engine.analyze_incident(payload)
 
-    @app.post(
+    @router.post(
         "/incidents/retain",
         response_model=IncidentRetainResponse,
         status_code=status.HTTP_201_CREATED,
@@ -150,7 +152,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         """Save a confirmed incident investigation and outcome in Hindsight and SQLite."""
         return await engine.retain_incident_outcome(payload)
 
-    @app.post(
+    @router.post(
         "/memory/recall",
         response_model=MemoryRecallResponse,
         status_code=status.HTTP_200_OK,
@@ -163,7 +165,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         """Retrieve relevant previous incidents from Hindsight."""
         return await engine.recall_memory(payload)
 
-    @app.post(
+    @router.post(
         "/memory/reflect",
         response_model=MemoryReflectResponse,
         status_code=status.HTTP_200_OK,
@@ -176,7 +178,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         """Synthesize patterns and remediation guidance across Hindsight memories."""
         return await engine.reflect_memory(payload)
 
-    @app.post(
+    @router.post(
         "/incidents/feedback",
         response_model=IncidentFeedbackResponse,
         status_code=status.HTTP_200_OK,
@@ -195,7 +197,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             )
         return result
 
-    @app.get(
+    @router.get(
         "/incidents/history",
         response_model=IncidentHistoryResponse,
         status_code=status.HTTP_200_OK,
@@ -210,7 +212,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         """Return application incident records and aggregate counts from SQLite."""
         return engine.get_history(status=status_filter, severity=severity, limit=limit)
 
-    @app.get(
+    @router.get(
         "/health",
         response_model=HealthResponse,
         status_code=status.HTTP_200_OK,
@@ -219,6 +221,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def health(engine: ResponseEngine = Depends(get_engine)) -> HealthResponse:
         """Check backend, SQLite, Groq config, and Hindsight dependency status."""
         return await engine.health_check()
+
+    # Mount routes both at root (local uvicorn) and under /api (Vercel rewrite prefix).
+    app.include_router(router)
+    app.include_router(router, prefix="/api")
 
     return app
 
